@@ -1,0 +1,128 @@
+:root{--bg:#14161b;--panel:#1d2027;--panel2:#262a33;--line:#343a46;--text:#e8e6df;--sub:#9aa0ac;--accent:#d9b25f;--good:#6fcf97;--bad:#eb6a6a;--warn:#f2994a;--blue:#6aa7e8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 60px}
+header.top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header.top a{text-decoration:none;font-size:20px;color:var(--sub)}
+header.top .ttl{flex:1;font-weight:700}
+header.top .sub{font-size:13px;color:var(--sub)}
+h1{font-size:24px;margin:8px 0}
+h2{font-size:16px;margin:18px 0 8px;color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card.warn{border-color:var(--warn)}
+.card.crisis{border-color:var(--bad);background:#2a1a1c}
+.muted{color:var(--sub);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chip{background:var(--panel2);border-radius:10px;padding:6px 4px;text-align:center}
+.chip .l{font-size:12px;color:var(--sub)}
+.chip .v{font-size:19px;font-weight:700}
+.chip .d{font-size:12px;min-height:16px}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.btn{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:active{background:#323744}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.main{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:700;text-align:center}
+.btn.crisis{border-color:var(--bad)}
+.btn small{display:block;color:var(--sub);font-size:13px}
+.btn.main small{color:#3a3320}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+input[type=text]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--panel2);color:var(--sub);margin-right:6px}
+.nb{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}
+.bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--bad)}
+.log p{margin:6px 0;font-size:14px;color:#cfcbbf}
+.log .y{color:var(--accent);font-weight:700}
+.ok{color:var(--good)}.ng{color:var(--bad)}
+.nav{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.nav a{display:block;text-align:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);font-size:18px;font-weight:700}
+.nav a small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+pre.chron{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.8;margin:0}
+
+/* ================= プレイ画面：iPhone（390×844）で、スクロールなしの1画面に収める =================
+   上から：能力値 → 国の絵 → 隣国との関係 → 選択肢（2列）。絵の部分が伸び縮みして余りを吸う。
+   開始画面・終了画面など長いものは、内側のスクロール枠（.pscroll）に入れる。 */
+body.play{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body.play header.top{position:static;padding:5px 10px;gap:8px;flex:0 0 auto}
+body.play header.top .ttl{font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.play header.top .sub{font-size:12px;white-space:nowrap}
+#hBtns{display:flex;gap:6px}
+.hbtn{background:var(--panel2);border:1px solid var(--line);color:var(--sub);border-radius:8px;font-size:12px;padding:3px 8px;font-family:inherit;line-height:1.3}
+body.play #app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%;max-width:640px;margin:0 auto;padding:6px 8px 8px}
+.pscroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+.game{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.game .stats{gap:4px;grid-template-columns:repeat(7,1fr);flex:0 0 auto}
+.game .chip{padding:3px 1px;border-radius:8px}
+.game .chip .l{font-size:10px;line-height:1.3}
+.game .chip .v{font-size:15px;line-height:1.2}
+.game .chip .d{font-size:10px;min-height:12px;line-height:1.2}
+.scene .tint{position:absolute;inset:0;pointer-events:none;transition:background .4s}
+.scene.famine img{filter:saturate(.55) sepia(.35) brightness(.92)}
+.scene.unrest .tint{background:radial-gradient(ellipse at 50% 58%,rgba(0,0,0,0) 40%,rgba(190,40,30,.42) 100%)}
+.scene.cr-plague .tint{background:linear-gradient(rgba(70,130,70,.25),rgba(30,70,40,.42))}
+.scene.cr-hegemon .tint{background:linear-gradient(rgba(150,40,40,.22),rgba(70,20,20,.42))}
+.scene.cr-ashsea .tint{background:linear-gradient(rgba(150,150,150,.25),rgba(60,60,64,.5))}
+.scene.cr-plague.unrest .tint,.scene.cr-hegemon.unrest .tint,.scene.cr-ashsea.unrest .tint{box-shadow:inset 0 0 60px rgba(190,40,30,.5)}
+.nbs{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 8px}
+.nbr{display:grid;grid-template-columns:minmax(0,1fr) 52px 78px;gap:6px;align-items:center;font-size:12px;line-height:1.75;border-radius:6px;padding:0 3px}
+.nbr.cur{outline:1px solid var(--warn)}
+.nbr .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbr .tag{font-size:10px;padding:0 6px;margin:0 0 0 4px}
+.nbr .s,.nbr .r{text-align:right;white-space:nowrap}
+.acts{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.acts .btn{margin:0;padding:5px 8px;border-radius:10px;font-size:13px;line-height:1.3;font-weight:700;min-height:46px;display:flex;flex-direction:column;gap:1px;justify-content:center}
+.acts .btn small{font-size:11px;font-weight:400;line-height:1.3;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acts .btn .cost{font-size:11px;color:var(--accent);font-weight:400;line-height:1.3}
+.acts .btn .chk{font-size:11px;font-weight:400;line-height:1.3;white-space:nowrap}
+.acts .btn.full,.acts .btn:last-child:nth-child(odd){grid-column:1/-1}
+.acts .btn.main{text-align:center;align-items:center}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,11,14,.94);padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-direction:column}
+.sheet[hidden]{display:none}
+.sheet .sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sheet .sh-b{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+
+/* ---- 国の絵（縦横比を固定して小さく）と、文字・インジケーターの欄 ----
+   国の絵は横長（約2:1）なので、画面が縦に長いぶんは、下の欄（.info）が使う。 */
+.scene{position:relative;flex:0 1 auto;width:100%;aspect-ratio:1082/557;min-height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#22304d 0%,#43557e 58%,#b99673 100%)}
+.scene img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:filter .4s}
+.info{flex:1 0 auto;min-height:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;gap:6px}
+.info .msg{font-size:14px;line-height:1.55;flex:0 0 auto}
+.info .msg .body{margin-top:2px}
+.info .msg.ev .body{font-size:15px}
+.info .msg .dl{margin-top:3px;font-size:13px}
+.info .m{color:var(--sub)}
+.info .m.sm{font-size:12px;margin-top:3px}
+.info .msg.crisis-msg{border-left:3px solid var(--bad);padding-left:8px}
+.info .crisis-row{flex:0 0 auto;border:1px solid var(--bad);background:#2a1a1c;border-radius:8px;padding:4px 8px;font-size:12.5px;line-height:1.45}
+.info .crisis-row span{margin-left:8px;color:var(--sub)}
+.info .crisis-row .bar{height:5px;margin-top:3px}
+.axes{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:auto}
+.ax{background:var(--panel2);border-radius:8px;padding:4px 6px;min-width:0}
+.ax .t{display:flex;justify-content:space-between;font-size:12px;line-height:1.3}
+.ax .t span{color:var(--accent)}
+.ax .pips{display:flex;gap:3px;margin:2px 0}
+.ax .pips i{flex:1;height:4px;border-radius:2px;background:#3a4050}
+.ax .pips i.on{background:var(--accent)}
+.ax .bar2{height:3px;border-radius:2px;background:#343a46;overflow:hidden}
+.ax .bar2 i{display:block;height:100%;background:var(--good)}
+.ax .s{font-size:10px;color:var(--sub);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lastlog{flex:1 1 0;min-height:0;overflow:hidden}
+.inc{flex:0 0 auto;display:flex;gap:14px;align-items:baseline;font-size:12.5px;line-height:1.4}
+.lastlog p{margin:0 0 3px;font-size:12px;color:#b5b1a5;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-height:720px){
+  .info{gap:4px;padding:5px 9px}
+  .info .msg{font-size:13px;line-height:1.45}
+  .info .msg.ev .body{font-size:14px}
+  .ax .s,.ax .pips,.ax .bar2{display:none}      /* 短い画面では、各インジケーターを「街 Lv2」の1行だけにする */
+  .ax{padding:2px 7px}
+  .axes{gap:4px}
+  .lastlog,.inc{display:none}
+  .game{gap:4px}
+  .nbr{line-height:1.5}
+  .acts{gap:4px}
+  .acts .btn{min-height:40px;padding:3px 8px}
+  .game .chip .d{min-height:10px}
+}
